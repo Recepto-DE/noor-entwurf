@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noor Café · Hanau — Kaffee, Matcha, Ube &amp; mehr</title>
+  <meta name="description" content="Noor Café in Hanau: Kaffee, Matcha & Ube, Mocktails, Frühstück, Bagels und hausgemachtes Gebäck. Neu eröffnet 2026. Noor bedeutet Licht." />
+
+  <!-- ============================================================
+       GOOGLE FONTS
+       Fraunces → warme, retro-charmante Serifenschrift (wie die Karte)
+       Karla    → freundliche Grotesk für Fließtext, Preise & Labels
+       ============================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..900,0..100,0..1;1,9..144,400..700,0..100,0..1&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       1. DESIGN-TOKENS
+       Look: warmes Creme/Beige + holziges Weiß, Ziegelrot als Akzent
+       (wie auf der Original-Speisekarte), Aquarell-Blüten in Rosa/Lila.
+       ============================================================ */
+    :root {
+      /* Grund & Papier */
+      --paper:     #faf4ea;   /* warmes Creme-Weiß */
+      --paper-2:   #f4ead7;   /* Beige */
+      --wood:      #ecdcc2;   /* holziges Beige */
+      --card:      #fffdf8;   /* Karten-Weiß */
+
+      /* Text */
+      --ink:       #2c2521;   /* warmes Fast-Schwarz */
+      --ink-soft:  #7a6a5b;   /* gedämpfter Text */
+
+      /* Akzente */
+      --brick:     #b8463c;   /* Ziegelrot (Karten-Überschriften) */
+      --brick-deep:#93372e;
+      --blossom:   #e07a9c;   /* Blüten-Rosa */
+      --lilac:     #a97fc6;   /* Flieder */
+      --leaf:      #8ea45f;   /* Blattgrün */
+      --gold:      #d9a441;   /* kleiner Wärmeakzent (Blütenmitte) */
+
+      --line:      #e7d9c1;   /* feine Linien */
+
+      /* Schrift */
+      --display: "Fraunces", Georgia, serif;
+      --body:    "Karla", system-ui, sans-serif;
+
+      /* Layout */
+      --maxw: 1180px;
+      --gutter: clamp(1.25rem, 5vw, 4rem);
+      --radius: 14px;
+      --logo: url("data:image/png;base64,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");
+    }
+
+    /* ============================================================
+       2. RESET & GRUNDLAGEN
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--body);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      font-size: clamp(1rem, 0.95rem + 0.2vw, 1.075rem);
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--maxw);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      position: relative;
+    }
+
+    .section { padding-block: clamp(4rem, 8vw, 7rem); position: relative; }
+
+    /* Eyebrow: kleine gesperrte Überschrift mit Blüten-Punkt */
+    .eyebrow {
+      font-family: var(--body);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7em;
+      color: var(--brick);
+    }
+    .eyebrow::before {
+      content: "";
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 40% 35%, #f6c0d2, var(--blossom));
+    }
+
+    /* Abschnitts-Titel – warme Retro-Serife (wie die Karte) */
+    .title {
+      font-family: var(--display);
+      font-weight: 600;
+      font-optical-sizing: auto;
+      font-variation-settings: "SOFT" 40, "WONK" 1;
+      line-height: 1.02;
+      letter-spacing: -0.005em;
+      font-size: clamp(2.2rem, 1.4rem + 3.2vw, 3.6rem);
+      color: var(--brick);
+      margin-block: 0.5rem 1rem;
+    }
+    .title .ink { color: var(--ink); }
+
+    .lead { max-width: 54ch; color: var(--ink-soft); }
+
+    /* ============================================================
+       3. BLÜTEN-DEKORATION  (SVG, wird an mehreren Stellen genutzt)
+       ============================================================ */
+    .deco {
+      position: absolute;
+      z-index: 0;
+      pointer-events: none;
+      user-select: none;
+      width: clamp(140px, 26vw, 300px);
+      opacity: 0.95;
+      filter: drop-shadow(0 8px 18px rgba(176,90,120,0.10));
+      animation: sway 9s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+    /* sanftes Wiegen der Zweige */
+    @keyframes sway {
+      from { transform: rotate(-1.2deg) translateY(0); }
+      to   { transform: rotate(1.4deg) translateY(6px); }
+    }
+    .deco--flip { transform: scaleX(-1); animation-direction: alternate-reverse; }
+
+    /* einzelne, gestreute Blüte für etwas mehr Leben */
+    .petal-dot {
+      position: absolute;
+      z-index: 0;
+      width: clamp(46px, 7vw, 78px);
+      opacity: 0.9;
+      pointer-events: none;
+      animation: float 11s ease-in-out infinite alternate;
+    }
+    @keyframes float {
+      from { transform: translateY(0) rotate(0); }
+      to   { transform: translateY(-14px) rotate(8deg); }
+    }
+
+    /* ============================================================
+       4. BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55em;
+      font-family: var(--body);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.8em 1.6em;
+      border-radius: 100px;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      transition: transform .25s ease, background .25s ease, color .25s ease, border-color .25s ease;
+    }
+    .btn--solid {
+      background: var(--brick);
+      color: #fff;
+      box-shadow: 0 10px 24px -12px rgba(184,70,60,0.8);
+    }
+    .btn--solid:hover { background: var(--brick-deep); }
+    .btn--outline {
+      background: transparent;
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+    .btn--outline:hover { border-color: var(--brick); color: var(--brick); }
+    .btn:hover { transform: translateY(-2px); }
+
+    /* ============================================================
+       5. NAVIGATION (fix, hell)
+       ============================================================ */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem var(--gutter);
+      transition: background .35s ease, box-shadow .35s ease, padding .35s ease;
+    }
+    .nav.is-scrolled {
+      background: rgba(250,244,234,0.92);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 1px 0 var(--line), 0 8px 24px -18px rgba(44,37,33,0.5);
+      padding-block: 0.7rem;
+    }
+
+    .brand {
+      font-family: var(--display);
+      font-weight: 700;
+      font-variation-settings: "SOFT" 50, "WONK" 1;
+      font-size: 1.55rem;
+      color: var(--ink);
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .brand b { color: var(--brick); font-weight: 700; }
+    .brand small {
+      font-family: var(--body);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      align-self: center;
+    }
+    /* eingebundenes NOOR-Logo (transparentes PNG) */
+    .brand-logo {
+      display: inline-block;
+      width: 108px; height: 36px;
+      background: var(--logo) left center / contain no-repeat;
+    }
+    .footer .brand-logo { width: 128px; height: 42px; filter: invert(1); }
+    @media (max-width: 480px) { .brand-logo { width: 94px; height: 31px; } }
+
+    .nav-links { display: flex; align-items: center; gap: 1.9rem; list-style: none; }
+    .nav-links a {
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.95rem;
+      position: relative;
+      padding-block: 0.2rem;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute; left: 0; bottom: -2px;
+      width: 100%; height: 2px;
+      background: var(--brick);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s ease;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { transform: scaleX(1); }
+
+    /* Hamburger */
+    .nav-toggle {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: 0; cursor: pointer; padding: 6px;
+    }
+    .nav-toggle span {
+      width: 26px; height: 2px; background: var(--ink); border-radius: 2px;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+    .nav-toggle.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.is-open span:nth-child(2) { opacity: 0; }
+    .nav-toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ============================================================
+       6. HERO
+       ============================================================ */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 30%, #fff9f0 0%, var(--paper) 55%),
+        linear-gradient(180deg, var(--paper), var(--paper-2));
+    }
+    /* Blütenzweige in den Ecken */
+    .hero .deco--tr { top: -20px; right: -10px; }
+    .hero .deco--bl { bottom: -30px; left: -20px; }
+    .hero .deco--tl { top: 40px; left: -40px; width: clamp(110px, 18vw, 200px); opacity: 0.8; }
+
+    .hero-inner { padding-block: 8rem 4rem; position: relative; z-index: 2; }
+
+    .hero .kicker {
+      font-family: var(--body);
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brick);
+      margin-bottom: 1.2rem;
+    }
+    .hero h1 {
+      font-family: var(--display);
+      font-weight: 600;
+      font-optical-sizing: auto;
+      font-variation-settings: "SOFT" 60, "WONK" 1;
+      font-size: clamp(4.8rem, 20vw, 13rem);
+      line-height: 0.86;
+      letter-spacing: -0.02em;
+      color: var(--brick);
+    }
+    .hero .tagline {
+      font-family: var(--display);
+      font-style: italic;
+      font-size: clamp(1.15rem, 0.9rem + 1.2vw, 1.75rem);
+      color: var(--ink);
+      margin-top: 0.9rem;
+    }
+    .hero .sub {
+      max-width: 46ch;
+      margin: 1.3rem auto 2.2rem;
+      color: var(--ink-soft);
+    }
+    .hero-cta { display: flex; gap: 0.9rem; justify-content: center; flex-wrap: wrap; }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 1.6rem; left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    }
+    .scroll-hint::after {
+      content: ""; width: 1px; height: 32px;
+      background: linear-gradient(var(--brick), transparent);
+      animation: drop 2s ease-in-out infinite;
+    }
+    @keyframes drop {
+      0%,100% { transform: scaleY(.5); opacity: .4; transform-origin: top; }
+      50%     { transform: scaleY(1);  opacity: 1;  transform-origin: top; }
+    }
+
+    /* ============================================================
+       7. ÜBER UNS
+       ============================================================ */
+    .about { background: var(--paper); }
+    .about .petal-dot.a { top: 8%; right: 4%; }
+    .about-grid {
+      display: grid; gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: center; grid-template-columns: 1fr;
+      position: relative; z-index: 1;
+    }
+    .about-copy p + p { margin-top: 1rem; }
+    .about-copy .lead { font-size: 1.15rem; color: var(--ink); }
+
+    /* rechte Fläche: warme Karte mit Blütenzweig + dampfender Tasse */
+    .about-visual {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius);
+      background:
+        radial-gradient(circle at 50% 30%, #fff, var(--wood) 90%);
+      display: grid; place-items: center;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -34px rgba(120,80,60,0.5);
+      border: 1px solid var(--line);
+    }
+    .about-visual .deco { top: -30px; right: -30px; width: 62%; opacity: .95; }
+    .about-visual .deco.two { top: auto; bottom: -40px; left: -30px; right: auto; width: 46%; opacity: .8; }
+    .cup { position: relative; width: 40%; z-index: 1; }
+    .cup .body {
+      height: 92px; border-radius: 0 0 60px 60px / 0 0 44px 44px;
+      background: linear-gradient(180deg, #fff, #efe3cd);
+      box-shadow: inset 0 8px 0 rgba(44,37,33,0.08);
+      border: 1px solid #e4d6bd;
+    }
+    .cup .body::before {
+      content: ""; position: absolute; right: -22px; top: 16px;
+      width: 34px; height: 46px; border: 8px solid #f3e8d3;
+      border-left: none; border-radius: 0 30px 30px 0;
+    }
+    .cup .saucer { margin-top: 6px; height: 12px; border-radius: 50%; background: #f0e4cf; }
+    .cup .steam { position: absolute; top: -46px; left: 50%; display: flex; gap: 12px; transform: translateX(-50%); }
+    .cup .steam i {
+      display: block; width: 4px; height: 40px;
+      background: linear-gradient(transparent, rgba(150,120,90,0.55));
+      border-radius: 4px; filter: blur(1px);
+      animation: steam 3s ease-in-out infinite;
+    }
+    .cup .steam i:nth-child(2) { animation-delay: .6s; height: 52px; }
+    .cup .steam i:nth-child(3) { animation-delay: 1.2s; }
+    @keyframes steam {
+      0%   { opacity: 0; transform: translateY(8px) scaleY(.7); }
+      40%  { opacity: .8; }
+      100% { opacity: 0; transform: translateY(-14px) scaleY(1.1); }
+    }
+
+    .about-tags {
+      display: flex; flex-wrap: wrap; gap: 0.7rem;
+      margin-top: 1.8rem; padding-top: 1.6rem; border-top: 1px solid var(--line);
+    }
+    .tag {
+      font-size: 0.85rem; font-weight: 600;
+      padding: 0.4rem 0.9rem; border-radius: 100px;
+      background: var(--wood); color: var(--ink);
+      border: 1px solid var(--line);
+    }
+    .tag.rot { background: #f6e2df; color: var(--brick-deep); border-color: #efcbc6; }
+
+    /* ============================================================
+       8. SPEISEKARTE
+       ============================================================ */
+    .menu { background: linear-gradient(180deg, var(--paper-2), var(--paper)); }
+    .menu .deco--side { top: 6%; right: -60px; width: clamp(120px, 20vw, 260px); opacity: .55; }
+    .menu-head { text-align: center; max-width: 46ch; margin-inline: auto; position: relative; z-index: 1; }
+    .menu-head .lead { margin-inline: auto; }
+
+    /* Kategorie-Reiter (Pills) */
+    .tabs {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem;
+      margin: 2rem auto clamp(2rem, 4vw, 3rem);
+      position: relative; z-index: 2;
+    }
+    .tab {
+      font-family: var(--body); font-weight: 600; font-size: 0.92rem;
+      padding: 0.55rem 1.15rem; border-radius: 100px;
+      background: var(--card); color: var(--ink);
+      border: 1.5px solid var(--line); cursor: pointer;
+      transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .tab:hover { transform: translateY(-1px); border-color: var(--brick); }
+    .tab.is-active { background: var(--brick); color: #fff; border-color: var(--brick); }
+
+    /* Karten-Panels */
+    .cat { display: none; }
+    .cat.is-active { display: block; animation: fade .4s ease both; }
+    @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    .cat-grid {
+      display: grid; gap: clamp(1.2rem, 2.5vw, 2rem);
+      grid-template-columns: 1fr; position: relative; z-index: 1;
+    }
+    .group {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: clamp(1.3rem, 2.5vw, 1.9rem);
+      box-shadow: 0 20px 40px -34px rgba(120,80,60,0.4);
+    }
+    .group h3 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-variation-settings: "SOFT" 30, "WONK" 1;
+      font-size: 1.5rem; color: var(--brick);
+      margin-bottom: 0.4rem;
+    }
+    .group .g-note { font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 1rem; }
+
+    .items { list-style: none; }
+    .item {
+      display: grid; grid-template-columns: 1fr auto;
+      align-items: baseline; column-gap: 0.75rem;
+      padding-block: 0.6rem; border-bottom: 1px dashed var(--line);
+    }
+    .item:last-child { border-bottom: 0; }
+    .item .i-name { font-weight: 600; color: var(--ink); }
+    .item .i-desc {
+      grid-column: 1 / -1; font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.15rem;
+    }
+    .item .i-price {
+      font-family: var(--body); font-weight: 600; color: var(--brick);
+      white-space: nowrap; font-size: 0.92rem; text-align: right;
+    }
+    .item .i-vor { display: block; font-size: 0.76rem; color: var(--ink-soft); font-weight: 500; }
+
+    /* Optionsliste (z. B. Matcha-Baukasten) */
+    .opts { display: grid; gap: 0.8rem; grid-template-columns: 1fr; margin-top: 0.4rem; }
+    .opt h4 {
+      font-family: var(--body); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink); margin-bottom: 0.4rem;
+    }
+    .opt p { font-size: 0.92rem; color: var(--ink-soft); }
+    .opt .plus { color: var(--brick); font-weight: 600; }
+
+    .menu-legend {
+      text-align: center; margin-top: 2.2rem; font-size: 0.85rem;
+      color: var(--ink-soft); position: relative; z-index: 1;
+    }
+    .menu-legend b { color: var(--brick); }
+
+    /* ============================================================
+       9. ÖFFNUNGSZEITEN + STANDORT
+       ============================================================ */
+    .visit { background: var(--wood); position: relative; }
+    .visit .deco--bl { bottom: -30px; left: -30px; opacity: .8; }
+    .visit-grid {
+      display: grid; gap: clamp(2rem, 4vw, 3.5rem);
+      grid-template-columns: 1fr; position: relative; z-index: 1;
+    }
+
+    .hours { list-style: none; margin-top: 0.4rem; }
+    .hours li {
+      display: flex; justify-content: space-between; gap: 1rem;
+      padding: 0.75rem 0.4rem; border-bottom: 1px solid rgba(120,90,60,0.18);
+    }
+    .hours li .day { font-weight: 600; }
+    .hours li .time { color: var(--ink-soft); }
+    .hours li.today {
+      background: #f6e2df; border-radius: 10px; padding-inline: 0.9rem;
+      border-bottom-color: transparent;
+    }
+    .hours li.today .day { color: var(--brick-deep); }
+    .hours li.today .day::after {
+      content: "· heute"; font-size: 0.72rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--brick); margin-left: 0.6rem;
+    }
+
+    .place-card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: clamp(1.5rem, 3vw, 2.2rem);
+      box-shadow: 0 24px 50px -36px rgba(120,80,60,0.5);
+    }
+    .place-card h3 {
+      font-family: var(--display); font-weight: 700;
+      font-variation-settings: "SOFT" 30, "WONK" 1;
+      font-size: 1.4rem; color: var(--brick); margin-bottom: 1.1rem;
+    }
+    .contact-row { display: flex; gap: 0.85rem; align-items: flex-start; padding-block: 0.65rem; }
+    .contact-row .ic {
+      flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+      display: grid; place-items: center; background: #f6e2df; color: var(--brick);
+    }
+    .contact-row .ic svg { width: 17px; height: 17px; }
+    .contact-row .label {
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft);
+    }
+    .contact-row .val { font-weight: 600; color: var(--ink); }
+    .contact-row a.val:hover { color: var(--brick); }
+    .place-card .btn { margin-top: 1.2rem; width: 100%; justify-content: center; }
+
+    /* ============================================================
+       10. FOOTER
+       ============================================================ */
+    .footer {
+      background: var(--ink); color: rgba(250,244,234,0.72);
+      padding-block: 3.4rem 2.2rem; text-align: center; position: relative; overflow: hidden;
+    }
+    .footer .deco { bottom: -40px; right: -30px; width: 200px; opacity: .5; }
+    .footer .brand { justify-content: center; margin-bottom: 1rem; color: #fff; position: relative; z-index: 1; }
+    .footer .brand small { color: rgba(250,244,234,0.5); }
+    .footer-nav {
+      display: flex; flex-wrap: wrap; gap: 1.4rem; justify-content: center;
+      list-style: none; margin-bottom: 1.5rem; position: relative; z-index: 1;
+    }
+    .footer-nav a { font-size: 0.9rem; color: rgba(250,244,234,0.72); }
+    .footer-nav a:hover { color: #fff; }
+    .footer-line { height: 1px; background: linear-gradient(90deg, transparent, rgba(224,122,156,0.5), transparent); margin-block: 1.5rem; }
+    .footer small { font-size: 0.8rem; color: rgba(250,244,234,0.5); position: relative; z-index: 1; }
+
+    /* ============================================================
+       11. SCROLL-REVEAL
+       ============================================================ */
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    /* ============================================================
+       12. RESPONSIVE (mobile-first)
+       ============================================================ */
+    @media (min-width: 720px) {
+      .about-grid { grid-template-columns: 1.15fr 0.85fr; }
+      .cat-grid   { grid-template-columns: repeat(2, 1fr); }
+      .opts       { grid-template-columns: repeat(3, 1fr); }
+      .visit-grid { grid-template-columns: 0.9fr 1.1fr; align-items: start; }
+    }
+    @media (min-width: 1000px) {
+      .cat-grid.three { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Mobile-Navigation */
+    @media (max-width: 880px) {
+      .nav-toggle { display: flex; }
+      .nav-links {
+        position: fixed; inset: 0 0 0 auto; width: min(78vw, 320px);
+        flex-direction: column; align-items: flex-start; justify-content: center;
+        gap: 1.5rem; padding: 2rem 2.4rem;
+        background: rgba(250,244,234,0.98); backdrop-filter: blur(8px);
+        transform: translateX(100%); transition: transform .35s cubic-bezier(.4,0,.2,1);
+        box-shadow: -20px 0 60px rgba(120,80,60,0.25);
+      }
+      .nav-links.is-open { transform: translateX(0); }
+      .nav-links a { font-size: 1.15rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    a:focus-visible, .btn:focus-visible, button:focus-visible {
+      outline: 2px solid var(--brick); outline-offset: 3px; border-radius: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       BLÜTEN-SPRITE  (einmal definiert, überall per <use> genutzt)
+       Aquarell-Magnolien/Kirschblüten in Rosa & Flieder – nachempfunden
+       den Blüten der Original-Speisekarte.
+       ============================================================ -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="gPink" cx="50%" cy="42%" r="65%">
+        <stop offset="0%"  stop-color="#fff"/>
+        <stop offset="42%" stop-color="#f6bccf"/>
+        <stop offset="100%" stop-color="#e07a9c"/>
+      </radialGradient>
+      <radialGradient id="gLilac" cx="50%" cy="42%" r="65%">
+        <stop offset="0%"  stop-color="#fbf6fd"/>
+        <stop offset="42%" stop-color="#d6bce6"/>
+        <stop offset="100%" stop-color="#a97fc6"/>
+      </radialGradient>
+      <radialGradient id="gBud" cx="50%" cy="35%" r="75%">
+        <stop offset="0%"  stop-color="#fff"/>
+        <stop offset="60%" stop-color="#f7cddb"/>
+        <stop offset="100%" stop-color="#eda6bf"/>
+      </radialGradient>
+      <linearGradient id="gLeaf" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%"  stop-color="#aec080"/>
+        <stop offset="100%" stop-color="#7d9852"/>
+      </linearGradient>
+    </defs>
+
+    <!-- ein Blütenblatt, Spitze nach oben, Basis im Ursprung -->
+    <g id="petal"><path d="M0,4 C-15,-8 -13,-34 0,-44 C13,-34 15,-8 0,4 Z"/></g>
+
+    <!-- Blüte Rosa (5 Blätter + Mitte) -->
+    <g id="blossomPink">
+      <use href="#petal" fill="url(#gPink)"/>
+      <use href="#petal" fill="url(#gPink)" transform="rotate(72)"/>
+      <use href="#petal" fill="url(#gPink)" transform="rotate(144)"/>
+      <use href="#petal" fill="url(#gPink)" transform="rotate(216)"/>
+      <use href="#petal" fill="url(#gPink)" transform="rotate(288)"/>
+      <circle r="6" fill="#c85c86"/>
+      <circle cx="3" cy="-3" r="1.8" fill="#d9a441"/>
+      <circle cx="-3" cy="-2" r="1.6" fill="#d9a441"/>
+      <circle cx="1" cy="3" r="1.5" fill="#d9a441"/>
+    </g>
+
+    <!-- Blüte Flieder -->
+    <g id="blossomLilac">
+      <use href="#petal" fill="url(#gLilac)"/>
+      <use href="#petal" fill="url(#gLilac)" transform="rotate(72)"/>
+      <use href="#petal" fill="url(#gLilac)" transform="rotate(144)"/>
+      <use href="#petal" fill="url(#gLilac)" transform="rotate(216)"/>
+      <use href="#petal" fill="url(#gLilac)" transform="rotate(288)"/>
+      <circle r="6" fill="#8b5ea8"/>
+      <circle cx="3" cy="-3" r="1.8" fill="#e6c15a"/>
+      <circle cx="-3" cy="-2" r="1.6" fill="#e6c15a"/>
+      <circle cx="1" cy="3" r="1.5" fill="#e6c15a"/>
+    </g>
+
+    <!-- Knospe -->
+    <g id="bud">
+      <path d="M0,0 C-9,-7 -8,-25 0,-31 C8,-25 9,-7 0,0 Z" fill="url(#gBud)"/>
+      <path d="M-5,-2 C-2,5 2,5 5,-2" fill="none" stroke="url(#gLeaf)" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- Blatt -->
+    <g id="leaf">
+      <path d="M0,0 C13,-9 21,-27 7,-47 C1,-31 -10,-15 0,0 Z" fill="url(#gLeaf)"/>
+      <path d="M2,-4 C4,-17 6,-30 7,-42" fill="none" stroke="#6e8a47" stroke-width="1.4" opacity=".55"/>
+    </g>
+
+    <!-- kompletter Blütenzweig (kaskadierend) -->
+    <g id="branch">
+      <path d="M252,-12 C206,92 246,176 210,272 C180,356 226,442 196,542 C170,628 206,712 186,822"
+            fill="none" stroke="url(#gLeaf)" stroke-width="6" stroke-linecap="round"/>
+      <path d="M226,150 C256,176 282,166 302,150" fill="none" stroke="url(#gLeaf)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M206,332 C176,352 150,346 128,336" fill="none" stroke="url(#gLeaf)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M212,522 C246,542 272,536 294,522" fill="none" stroke="url(#gLeaf)" stroke-width="4" stroke-linecap="round"/>
+
+      <use href="#leaf" transform="translate(302,150) rotate(58) scale(1.1)"/>
+      <use href="#leaf" transform="translate(126,338) rotate(-118) scale(1)"/>
+      <use href="#leaf" transform="translate(294,522) rotate(66) scale(1.1)"/>
+      <use href="#leaf" transform="translate(252,650) rotate(18) scale(.9)"/>
+
+      <use href="#bud" transform="translate(240,58) rotate(24)"/>
+      <use href="#bud" transform="translate(150,470) rotate(-28)"/>
+      <use href="#bud" transform="translate(212,762) rotate(12)"/>
+
+      <use href="#blossomLilac" transform="translate(234,236) rotate(14) scale(1.15)"/>
+      <use href="#blossomPink"  transform="translate(150,300) rotate(-10) scale(1.4)"/>
+      <use href="#blossomPink"  transform="translate(212,420) rotate(20) scale(1)"/>
+      <use href="#blossomLilac" transform="translate(190,602) rotate(-8) scale(1.28)"/>
+      <use href="#blossomPink"  transform="translate(152,720) rotate(12) scale(1.12)"/>
+    </g>
+  </svg>
+
+  <!-- ========================= NAVIGATION ========================= -->
+  <nav class="nav" id="nav" aria-label="Hauptnavigation">
+    <a href="#top" class="brand" aria-label="Noor Café Hanau · Startseite"><span class="brand-logo" role="img" aria-label="Noor Café"></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">Über uns</a></li>
+      <li><a href="#menu">Speisekarte</a></li>
+      <li><a href="#visit">Öffnungszeiten</a></li>
+      <li><a href="#contact">Kontakt</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ============================= HERO ============================= -->
+  <header class="hero" id="top">
+    <svg class="deco deco--tr" viewBox="0 0 320 830" aria-hidden="true"><use href="#branch"/></svg>
+    <svg class="deco deco--bl deco--flip" viewBox="0 0 320 830" aria-hidden="true"><use href="#branch"/></svg>
+    <svg class="deco deco--tl deco--flip" viewBox="0 0 320 830" aria-hidden="true"><use href="#branch"/></svg>
+
+    <div class="hero-inner wrap">
+      <p class="kicker">Café · Hanau</p>
+      <h1>Noor</h1>
+      <p class="tagline">Wo Kaffee zu Licht wird.</p>
+      <p class="sub">
+        „Noor“ bedeutet Licht. Ein warmer, blühender Ort mitten in Hanau —
+        für Matcha &amp; Ube, richtig guten Kaffee, fruchtige Mocktails und
+        hausgemachtes Gebäck.
+      </p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn--solid">Zur Speisekarte</a>
+        <a href="#contact" class="btn btn--outline">So findest du uns</a>
+      </div>
+    </div>
+    <div class="scroll-hint">Scrollen</div>
+  </header>
+
+  <!-- =========================== ÜBER UNS =========================== -->
+  <section class="section about" id="about">
+    <svg class="petal-dot a" viewBox="-46 -46 92 92" aria-hidden="true"><use href="#blossomLilac"/></svg>
+    <div class="wrap about-grid">
+
+      <div class="about-copy reveal">
+        <p class="eyebrow">Über uns</p>
+        <h2 class="title">Neu in Hanau — <span class="ink">frisch aufgeblüht</span></h2>
+        <p class="lead">
+          Das Noor Café ist ein warmer Rückzugsort mit hellem Holz, viel Creme
+          und zarten Blüten — ein Ort, an dem man gern länger bleibt.
+        </p>
+        <p>
+          Wir haben 2026 eröffnet und verbinden europäische Kaffeekultur mit
+          orientalischer Gastfreundschaft: cremiger Matcha und Ube, sorgfältig
+          gebrühter Kaffee, fruchtige Mocktails und Frühstück, das satt und
+          glücklich macht.
+        </p>
+        <p>
+          Ob am Morgen, in der Mittagspause oder am Nachmittag — komm vorbei,
+          atme durch und genieße den Moment.
+        </p>
+
+        <div class="about-tags">
+          <span class="tag rot">Neu eröffnet 2026</span>
+          <span class="tag">Hausgemacht</span>
+          <span class="tag">Matcha &amp; Ube</span>
+          <span class="tag">Mocktails</span>
+          <span class="tag">Frühstück</span>
+        </div>
+      </div>
+
+      <div class="about-visual reveal" aria-hidden="true">
+        <svg class="deco" viewBox="0 0 320 830"><use href="#branch"/></svg>
+        <svg class="deco two deco--flip" viewBox="0 0 320 830"><use href="#branch"/></svg>
+        <div class="cup">
+          <div class="steam"><i></i><i></i><i></i></div>
+          <div class="body"></div>
+          <div class="saucer"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================= SPEISEKARTE ========================= -->
+  <section class="section menu" id="menu">
+    <svg class="deco deco--side" viewBox="0 0 320 830" aria-hidden="true"><use href="#branch"/></svg>
+    <div class="wrap">
+
+      <div class="menu-head reveal">
+        <p class="eyebrow">Speisekarte</p>
+        <h2 class="title">Unsere <span class="ink">Karte</span></h2>
+        <p class="lead">
+          Wähle eine Kategorie — von Kaffee über Matcha &amp; Ube bis zu
+          Mocktails, Frühstück und Gebäck.
+        </p>
+      </div>
+
+      <!-- Kategorie-Reiter -->
+      <div class="tabs" id="tabs" role="tablist" aria-label="Speisekarten-Kategorien">
+        <button class="tab is-active" data-target="kaffee"     role="tab">Kaffee</button>
+        <button class="tab"           data-target="matcha"     role="tab">Matcha &amp; Ube</button>
+        <button class="tab"           data-target="mocktails"  role="tab">Mocktails</button>
+        <button class="tab"           data-target="fruehstueck"role="tab">Frühstück &amp; Bowls</button>
+        <button class="tab"           data-target="herzhaft"   role="tab">Bagels &amp; Herzhaft</button>
+        <button class="tab"           data-target="gebaeck"    role="tab">Gebäck</button>
+        <button class="tab"           data-target="softdrinks" role="tab">Softdrinks</button>
+      </div>
+
+      <!-- ===== KAFFEE ===== -->
+      <div class="cat is-active" data-cat="kaffee">
+        <div class="cat-grid">
+          <div class="group">
+            <h3>Kaffee</h3>
+            <ul class="items">
+              <li class="item"><span class="i-name">Espresso</span><span class="i-price">einfach 2,00 € · doppelt 2,50 €</span></li>
+              <li class="item"><span class="i-name">Cappuccino</span><span class="i-price">normal 3,00 € · groß 3,50 €</span></li>
+              <li class="item"><span class="i-name">Flat White</span><span class="i-price">normal 3,50 € · groß 4,00 €</span></li>
+              <li class="item"><span class="i-name">Latte Macchiato</span><span class="i-price">normal 3,50 € · groß 4,00 €</span></li>
+              <li class="item"><span class="i-name">Americano</span><span class="i-price">normal 3,00 € · groß 3,50 €</span></li>
+              <li class="item"><span class="i-name">Café Crema</span><span class="i-price">normal 2,50 € · groß 3,00 €</span></li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3>Iced Coffee</h3>
+            <ul class="items">
+              <li class="item"><span class="i-name">Iced Café</span><span class="i-price">normal 4,00 € · groß 4,50 € · XL 5,00 €</span></li>
+              <li class="item"><span class="i-name">Vanille Iced Café</span><span class="i-price">normal 4,95 € · groß 5,50 € · XL 6,00 €</span></li>
+              <li class="item"><span class="i-name">Iced Café mit Foam</span><span class="i-price">normal 4,50 € · groß 5,00 € · XL 5,50 €</span></li>
+            </ul>
+            <p class="g-note" style="margin-top:1rem;margin-bottom:0;">To go: <b style="color:var(--brick)">+0,15 €</b> pro Getränk.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MATCHA & UBE ===== -->
+      <div class="cat" data-cat="matcha">
+        <div class="cat-grid">
+          <div class="group">
+            <h3>Matcha &amp; Ube</h3>
+            <p class="g-note">Entscheide dich zwischen <b>Matcha</b> oder <b>Ube</b> — wahlweise auch als <b>Matchafoam</b> bzw. <b>Ubefoam</b>. Warm oder kalt.</p>
+            <ul class="items">
+              <li class="item"><span class="i-name">Normal · 300 ml</span><span class="i-price">5,90 €</span></li>
+              <li class="item"><span class="i-name">Groß · 400 ml</span><span class="i-price">6,50 €</span></li>
+              <li class="item"><span class="i-name">XL · 500 ml</span><span class="i-price">7,65 €</span></li>
+              <li class="item"><span class="i-name">Vor Ort · Standard</span><span class="i-price">5,95 €</span></li>
+            </ul>
+
+            <div class="opts">
+              <div class="opt">
+                <h4>Milchsorte</h4>
+                <p>Vollmilch · Hafermilch <span class="plus">+0,50 €</span> · Kokosmilch <span class="plus">+0,50 €</span></p>
+              </div>
+              <div class="opt">
+                <h4>Fruchtpüree</h4>
+                <p>Erdbeere · Mango · Himbeere · Heidelbeere · Pfirsich · ohne <span class="plus">–0,50 €</span></p>
+              </div>
+              <div class="opt">
+                <h4>Temperatur</h4>
+                <p>warm oder kalt</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="group">
+            <h3>Spezial-Kreationen</h3>
+            <ul class="items">
+              <li class="item">
+                <span class="i-name">Vanille Iced</span>
+                <span class="i-price">5,90 € · 6,50 € · 6,95 €</span>
+                <span class="i-desc">mit blauem Vanillesirup · Matcha oder Ube · Normal / Groß / XL</span>
+              </li>
+              <li class="item">
+                <span class="i-name">Kokos Cloud</span>
+                <span class="i-price">5,50 € · 5,95 € · 6,50 €</span>
+                <span class="i-desc">mit Kokoswasser · Matcha oder Ube · Normal / Groß / XL</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== MOCKTAILS ===== -->
+      <div class="cat" data-cat="mocktails">
+        <div class="cat-grid three">
+          <div class="group">
+            <h3>Mocktails</h3>
+            <p class="g-note">Alle ohne Alkohol · Preise Normal / Groß / XL</p>
+            <ul class="items">
+              <li class="item"><span class="i-name">Noor Spezial</span><span class="i-price">5,50 · 6,00 · 6,50 €<span class="i-vor">Vor Ort 6,00 €</span></span><span class="i-desc">Red-Bull-White-Alternative, ohne Energydrink</span></li>
+              <li class="item"><span class="i-name">Virgin Mojito</span><span class="i-price">4,50 · 5,00 · 5,50 €<span class="i-vor">Vor Ort 6,00 €</span></span><span class="i-desc">Der erfrischende Klassiker</span></li>
+              <li class="item"><span class="i-name">Purple Rain</span><span class="i-price">5,50 · 6,95 · 7,50 €<span class="i-vor">Vor Ort 6,95 €</span></span><span class="i-desc">Fruchtiger Energiebringer</span></li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3>&nbsp;</h3>
+            <ul class="items">
+              <li class="item"><span class="i-name">Lychee Meets</span><span class="i-price">5,50 · 6,00 · 7,50 €<span class="i-vor">Vor Ort 6,50 €</span></span><span class="i-desc">Exotisch-fruchtiges Erfrischungsgetränk</span></li>
+              <li class="item"><span class="i-name">Sakura</span><span class="i-price">5,00 · 6,00 · 7,00 €<span class="i-vor">Vor Ort 6,50 €</span></span><span class="i-desc">Fruchtig-frischer Kirschgenuss</span></li>
+              <li class="item"><span class="i-name">Dragon</span><span class="i-price">4,50 · 5,00 · 5,50 €<span class="i-vor">Vor Ort 6,00 €</span></span><span class="i-desc">Exotischer Drachenfruchtgenuss</span></li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3>&nbsp;</h3>
+            <ul class="items">
+              <li class="item"><span class="i-name">Double Chill</span><span class="i-price">4,50 · 5,00 · 5,50 €<span class="i-vor">Vor Ort 6,50 €</span></span><span class="i-desc">Blauer Kokoserfrischer</span></li>
+              <li class="item"><span class="i-name">Green Forest</span><span class="i-price">4,90 · 6,50 · 7,45 €<span class="i-vor">Vor Ort 6,50 €</span></span><span class="i-desc">Natürlich erfrischender Kiwicocktail</span></li>
+              <li class="item"><span class="i-name">Rainbow</span><span class="i-price">4,50 · 5,50 · 6,50 €<span class="i-vor">Vor Ort 6,00 €</span></span><span class="i-desc">Erfrischender Beerenmix</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== FRÜHSTÜCK & BOWLS ===== -->
+      <div class="cat" data-cat="fruehstueck">
+        <div class="cat-grid">
+          <div class="group">
+            <h3>Frühstück</h3>
+            <p class="g-note">Inkl. Bagel, verschiedene Aufstriche, Gemüsevariationen &amp; Kaffee/Tee</p>
+            <ul class="items">
+              <li class="item"><span class="i-name">Mediterran</span><span class="i-price">1 P 11,00 · 2 P 16,50 · 3 P 24,00 · 4 P 32,00 €</span></li>
+              <li class="item"><span class="i-name">Türkisch</span><span class="i-price">1 P 11,00 · 2 P 19,95 · 3 P 29,95 · 4 P 39,95 €</span></li>
+              <li class="item"><span class="i-name">Französisch</span><span class="i-price">1 P 11,00 · 2 P 18,50 · 3 P 27,50 · 4 P 36,95 €</span></li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3>Rice Bowls</h3>
+            <ul class="items">
+              <li class="item"><span class="i-name">Chicken</span><span class="i-price">6,95 €</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== BAGELS & HERZHAFT ===== -->
+      <div class="cat" data-cat="herzhaft">
+        <div class="cat-grid three">
+          <div class="group">
+            <h3>Bagels</h3>
+            <ul class="items">
+              <li class="item"><span class="i-name">Mediterran</span><span class="i-price">4,50 €</span></li>
+              <li class="item"><span class="i-name">Sucuk</span><span class="i-price">6,50 €</span></li>
+              <li class="item"><span class="i-name">Thunfisch</span><span class="i-price">7,00 €</span></li>
+              <li class="item"><span class="i-name">Eier</span><span class="i-price">5,00 €</span></li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3>Sandwich</h3>
+            <ul class="items">
+              <li class="item"><span class="i-name">Mediterran</span><span class="i-price">5,00 €</span></li>
+              <li class="item"><span class="i-name">Sucuk</span><span class="i-price">6,00 €</span></li>
+              <li class="item"><span class="i-name">Thunfisch</span><span class="i-price">7,00 €</span></li>
+              <li class="item"><span class="i-name">Chicken</span><span class="i-price">5,50 €</span></li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3>Eggdrops</h3>
+            <ul class="items">
+              <li class="item"><span class="i-name">Mediterran</span><span class="i-price">5,50 €</span></li>
+              <li class="item"><span class="i-name">Sucuk</span><span class="i-price">6,50 €</span></li>
+              <li class="item"><span class="i-name">Thunfisch</span><span class="i-price">7,50 €</span></li>
+              <li class="item"><span class="i-name">Chicken</span><span class="i-price">6,00 €</span></li>
+            </ul>
+            <p class="g-note" style="margin-top:1rem;margin-bottom:0;">To go: <b style="color:var(--brick)">+0,15 €</b></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== GEBÄCK ===== -->
+      <div class="cat" data-cat="gebaeck">
+        <div class="cat-grid three">
+          <div class="group">
+            <h3>Cookies</h3>
+            <ul class="items">
+              <li class="item"><span class="i-name">Oreo</span><span class="i-price">3,50 €</span></li>
+              <li class="item"><span class="i-name">Pistazie</span><span class="i-price">3,95 €</span></li>
+              <li class="item"><span class="i-name">Lotus</span><span class="i-price">3,50 €</span></li>
+              <li class="item"><span class="i-name">Cocos-Erdbeer</span><span class="i-price">3,95 €</span></li>
+              <li class="item"><span class="i-name">Classic Cookie</span><span class="i-price">3,00 €</span></li>
+            </ul>
+            <p class="g-note" style="margin-top:0.8rem;margin-bottom:0;">Creme-Frosting <b style="color:var(--brick)">+0,50 €</b> · Vanilleeiskugel <b style="color:var(--brick)">+0,50 €</b></p>
+          </div>
+          <div class="group">
+            <h3>Zimtschnecke</h3>
+            <ul class="items">
+              <li class="item"><span class="i-name">Oreo</span><span class="i-price">6,45 €</span></li>
+              <li class="item"><span class="i-name">Pistazie</span><span class="i-price">6,45 €</span></li>
+              <li class="item"><span class="i-name">Lotus</span><span class="i-price">6,45 €</span></li>
+              <li class="item"><span class="i-name">Cocos-Erdbeer</span><span class="i-price">6,45 €</span></li>
+              <li class="item"><span class="i-name">Classic</span><span class="i-price">5,95 €</span></li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3>Croissant</h3>
+            <ul class="items">
+              <li class="item"><span class="i-name">Oreo</span><span class="i-price">4,95 €</span></li>
+              <li class="item"><span class="i-name">Pistazie</span><span class="i-price">5,45 €</span></li>
+              <li class="item"><span class="i-name">Lotus</span><span class="i-price">4,95 €</span></li>
+              <li class="item"><span class="i-name">Cocos-Erdbeere</span><span class="i-price">5,45 €</span></li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3>Kuchen</h3>
+            <ul class="items">
+              <li class="item"><span class="i-name">San Sebastian Cheesecake</span><span class="i-price">5,70 €</span></li>
+              <li class="item"><span class="i-name">Erdbeerkuchen</span><span class="i-price">4,50 €</span></li>
+              <li class="item"><span class="i-name">Schokokuchen</span><span class="i-price">4,00 €</span></li>
+              <li class="item"><span class="i-name">Schmandkuchen</span><span class="i-price">4,00 €</span></li>
+            </ul>
+            <p class="g-note" style="margin-top:0.8rem;margin-bottom:0;">Topping (Schoko-, Lotus- oder Pistaziensauce) <b style="color:var(--brick)">+0,50 €</b></p>
+          </div>
+          <div class="group">
+            <h3>Waffeln</h3>
+            <ul class="items">
+              <li class="item"><span class="i-name">Classic</span><span class="i-price">5,45 €</span></li>
+            </ul>
+            <p class="g-note" style="margin-top:0.8rem;margin-bottom:0;">zusätzlich Vanilleeis <b style="color:var(--brick)">+0,50 €</b></p>
+          </div>
+          <div class="group">
+            <h3>Frenchtoast</h3>
+            <ul class="items">
+              <li class="item"><span class="i-name">Classic</span><span class="i-price">6,50 €</span></li>
+            </ul>
+            <p class="g-note" style="margin-top:0.8rem;margin-bottom:0;">zusätzlich Vanilleeis <b style="color:var(--brick)">+0,50 €</b></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== SOFTDRINKS ===== -->
+      <div class="cat" data-cat="softdrinks">
+        <div class="cat-grid">
+          <div class="group">
+            <h3>Softdrinks</h3>
+            <p class="g-note">Jedes Getränk <b style="color:var(--brick)">2,50 €</b></p>
+            <ul class="items">
+              <li class="item"><span class="i-name">Fritz-Cola</span><span class="i-price">2,50 €</span></li>
+              <li class="item"><span class="i-name">Fritz-Orange</span><span class="i-price">2,50 €</span></li>
+              <li class="item"><span class="i-name">Fritz-Limonade</span><span class="i-price">2,50 €</span></li>
+              <li class="item"><span class="i-name">Orangina</span><span class="i-price">2,50 €</span></li>
+            </ul>
+          </div>
+          <div class="group">
+            <h3>&nbsp;</h3>
+            <ul class="items">
+              <li class="item"><span class="i-name">Paulaner Spezi</span><span class="i-price">2,50 €</span></li>
+              <li class="item"><span class="i-name">Rapp’s Apfelsaft</span><span class="i-price">2,50 €</span></li>
+              <li class="item"><span class="i-name">Schweppes Bitter Lemon</span><span class="i-price">2,50 €</span></li>
+              <li class="item"><span class="i-name">Trade Island Lemon</span><span class="i-price">2,50 €</span></li>
+            </ul>
+            <p class="g-note" style="margin-top:1rem;margin-bottom:0;">To go: <b style="color:var(--brick)">+0,15 €</b></p>
+          </div>
+        </div>
+      </div>
+
+      <p class="menu-legend">
+        <b>Vor Ort</b> = Preis für den Genuss im Café · <b>To go</b> = Mitnehmen <b>+0,15 €</b> · Änderungen vorbehalten.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= ÖFFNUNGSZEITEN + STANDORT ================= -->
+  <section class="section visit" id="visit">
+    <svg class="deco deco--bl deco--flip" viewBox="0 0 320 830" aria-hidden="true"><use href="#branch"/></svg>
+    <div class="wrap visit-grid">
+
+      <div class="reveal">
+        <p class="eyebrow">Öffnungszeiten</p>
+        <h2 class="title">Wann wir für <span class="ink">dich</span> da sind</h2>
+        <ul class="hours" id="hours">
+          <li data-day="1"><span class="day">Montag</span><span class="time">09:00 – 20:00</span></li>
+          <li data-day="2"><span class="day">Dienstag</span><span class="time">09:00 – 20:00</span></li>
+          <li data-day="3"><span class="day">Mittwoch</span><span class="time">09:00 – 20:00</span></li>
+          <li data-day="4"><span class="day">Donnerstag</span><span class="time">09:00 – 20:00</span></li>
+          <li data-day="5"><span class="day">Freitag</span><span class="time">09:00 – 20:00</span></li>
+          <li data-day="6"><span class="day">Samstag</span><span class="time">09:00 – 20:00</span></li>
+          <li data-day="0"><span class="day">Sonntag</span><span class="time">09:00 – 20:00</span></li>
+        </ul>
+        <p class="g-note" style="margin-top:1rem;">Täglich geöffnet — Montag bis Sonntag von 9 bis 20 Uhr.</p>
+      </div>
+
+      <div class="place-card reveal" id="contact">
+        <h3>Standort &amp; Kontakt</h3>
+
+        <div class="contact-row">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+          </span>
+          <div>
+            <div class="label">Adresse</div>
+            <div class="val">Schnurstraße 23 · 63450 Hanau</div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          </span>
+          <div>
+            <div class="label">E-Mail</div>
+            <a class="val" href="mailto:noorcafe.hanau@gmail.com">noorcafe.hanau@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <div>
+            <div class="label">Instagram</div>
+            <a class="val" href="https://www.instagram.com/noorcafe_hanau/" target="_blank" rel="noopener">@noorcafe_hanau</a>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <span class="ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a3.5 3.5 0 1 0 3.5 3.5V4c.5 2.5 2.3 4 4.5 4.2"/></svg>
+          </span>
+          <div>
+            <div class="label">TikTok</div>
+            <a class="val" href="https://www.tiktok.com/@noorcafe_hanau" target="_blank" rel="noopener">@noorcafe_hanau</a>
+          </div>
+        </div>
+
+        <a class="btn btn--solid" href="https://www.google.com/maps/search/?api=1&query=Noor+Café+Schnurstraße+23+63450+Hanau" target="_blank" rel="noopener">
+          Route öffnen
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================ FOOTER ============================ -->
+  <footer class="footer">
+    <svg class="deco deco--flip" viewBox="0 0 320 830" aria-hidden="true"><use href="#branch"/></svg>
+    <div class="wrap">
+      <a href="#top" class="brand" aria-label="Noor Café Hanau"><span class="brand-logo" role="img" aria-label="Noor Café"></span></a>
+      <ul class="footer-nav">
+        <li><a href="#about">Über uns</a></li>
+        <li><a href="#menu">Speisekarte</a></li>
+        <li><a href="#visit">Öffnungszeiten</a></li>
+        <li><a href="#contact">Kontakt</a></li>
+        <li><a href="https://www.instagram.com/noorcafe_hanau/" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="https://www.tiktok.com/@noorcafe_hanau" target="_blank" rel="noopener">TikTok</a></li>
+        <li><a href="mailto:noorcafe.hanau@gmail.com">E-Mail</a></li>
+      </ul>
+      <div class="footer-line"></div>
+      <small>© <span id="year"></span> Noor Café · Hanau — Noor bedeutet Licht. نور</small>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script>
+    // 1. Jahr im Footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 2. Navigation beim Scrollen einfärben
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 40);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // 3. Mobiles Menü
+    const toggle = document.getElementById('navToggle');
+    const links  = document.getElementById('navLinks');
+    const closeMenu = () => {
+      links.classList.remove('is-open');
+      toggle.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Menü öffnen');
+    };
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('is-open');
+      toggle.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+    // 4. Aktiven Navigationspunkt markieren
+    const sections = ['about','menu','visit','contact'].map(id => document.getElementById(id)).filter(Boolean);
+    const navMap = {};
+    links.querySelectorAll('a').forEach(a => {
+      const href = a.getAttribute('href');
+      if (href && href.startsWith('#')) navMap[href.slice(1)] = a;
+    });
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          Object.values(navMap).forEach(a => a.classList.remove('active'));
+          const active = navMap[e.target.id];
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(s => spy.observe(s));
+
+    // 5. Speisekarten-Reiter umschalten
+    const tabs = document.querySelectorAll('.tab');
+    const cats = document.querySelectorAll('.cat');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.target;
+        tabs.forEach(t => t.classList.toggle('is-active', t === tab));
+        cats.forEach(c => c.classList.toggle('is-active', c.dataset.cat === target));
+      });
+    });
+
+    // 6. Scroll-Reveal
+    const revealObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // 7. Heutigen Tag in den Öffnungszeiten hervorheben
+    const todayRow = document.querySelector(`#hours li[data-day="${new Date().getDay()}"]`);
+    if (todayRow) todayRow.classList.add('today');
+  </script>
+</body>
+</html>
